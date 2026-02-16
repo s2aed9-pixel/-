@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثانوية تمام بن العباس - اختبار الفيزياء التحصيلي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #7030A0;
+            --dark-purple: #382972;
+            --primary-teal: #208caa;
+            --light-teal: #2baddf;
+            --text-gray: #555555;
+            --bg-light: #f8f9fa;
+            --success-green: #28a745;
+            --error-red: #dc3545;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Ministry Header */
+        .ministry-header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .ministry-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+        }
+
+        .ministry-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--dark-purple);
+            margin-bottom: 8px;
+        }
+
+        .ministry-dept {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-bottom: 10px;
+        }
+
+        .school-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin-bottom: 8px;
+        }
+
+        .teacher-name {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-top: 5px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--primary-purple) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(112, 48, 160, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Category Selection */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-teal), var(--primary-purple));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(112, 48, 160, 0.2);
+        }
+
+        .category-card.active {
+            border-color: var(--primary-purple);
+            background: linear-gradient(135deg, #f8f4fc 0%, #ffffff 100%);
+        }
+
+        .category-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .category-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin-bottom: 8px;
+        }
+
+        .category-count {
+            color: var(--text-gray);
+            font-size: 0.95em;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--primary-teal), var(--light-teal));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .question-category {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: var(--dark-purple);
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1.1em;
+            position: relative;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(-5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-purple);
+            background: linear-gradient(135deg, #f8f4fc 0%, #ffffff 100%);
+        }
+
+        .option.correct {
+            border-color: var(--success-green);
+            background: linear-gradient(135deg, #d4edda 0%, #ffffff 100%);
+        }
+
+        .option.wrong {
+            border-color: var(--error-red);
+            background: linear-gradient(135deg, #f8d7da 0%, #ffffff 100%);
+        }
+
+        .option-label {
+            display: inline-block;
+            background: var(--primary-purple);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 12px;
+            font-weight: 700;
+        }
+
+        .option.correct .option-label {
+            background: var(--success-green);
+        }
+
+        .option.wrong .option-label {
+            background: var(--error-red);
+        }
+
+        /* Explanation */
+        .explanation {
+            display: none;
+            background: linear-gradient(135deg, #e7f3ff 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-right: 5px solid var(--primary-teal);
+            animation: slideDown 0.4s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .explanation-title {
+            color: var(--primary-teal);
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation-text {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(112, 48, 160, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-purple);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-purple);
+        }
+
+        .progress-bar-bg {
+            background: #e9ecef;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-teal), var(--primary-purple));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Results */
+        .results {
+            display: none;
+            text-align: center;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .results-score {
+            font-size: 5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .results-message {
+            font-size: 1.5em;
+            color: var(--dark-purple);
+            margin-bottom: 30px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .ministry-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .ministry-name {
+                font-size: 1.4em;
+            }
+
+            .ministry-dept {
+                font-size: 1.1em;
+            }
+
+            .school-name {
+                font-size: 1em;
+            }
+
+            .teacher-name {
+                font-size: 0.9em;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Ministry Header -->
+        <div class="ministry-header">
+            <svg class="ministry-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- شعار وزارة التعليم السعودية -->
+                <circle cx="50" cy="50" r="48" fill="#7030A0" opacity="0.1"/>
+                <path d="M50 10 L70 30 L50 25 L30 30 Z" fill="#7030A0"/>
+                <rect x="35" y="30" width="30" height="35" fill="#7030A0" opacity="0.8"/>
+                <rect x="40" y="35" width="5" height="10" fill="white"/>
+                <rect x="47.5" y="35" width="5" height="10" fill="white"/>
+                <rect x="55" y="35" width="5" height="10" fill="white"/>
+                <rect x="40" y="50" width="5" height="10" fill="white"/>
+                <rect x="47.5" y="50" width="5" height="10" fill="white"/>
+                <rect x="55" y="50" width="5" height="10" fill="white"/>
+                <path d="M50 70 L35 90 L65 90 Z" fill="#208caa"/>
+                <circle cx="50" cy="75" r="3" fill="white"/>
+                <text x="50" y="85" font-size="8" fill="white" text-anchor="middle" font-weight="bold">تعليم</text>
+            </svg>
+            <div class="ministry-name">وزارة التعليم</div>
+            <div class="ministry-dept">إدارة تعليم تبوك</div>
+            <div class="school-name">ثانوية تمام بن العباس</div>
+            <div class="teacher-name">إعداد: أ. سعيد العطوي</div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>🎓 اختبار الفيزياء التحصيلي</h1>
+                <p>وفقاً لمعايير هيئة تقويم التعليم والتدريب - 150 سؤال شامل</p>
+            </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div id="categorySelection">
+            <div class="categories" id="categoriesContainer"></div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="quiz-section">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progressText">السؤال 1 من 15</span>
+                    <span id="scoreText">النقاط: 0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="question-card" id="questionCard"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="nextBtn">السؤال التالي</button>
+                <button class="btn btn-secondary" id="backBtn">العودة للمعايير</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsSection" class="results">
+            <div class="results-card">
+                <div class="results-score" id="finalScore">0%</div>
+                <div class="results-message" id="resultsMessage"></div>
+                <button class="btn btn-primary" onclick="location.reload()">اختبار جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة خلط المصفوفات (عشوائية)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        const categories = [
+            {
+                id: 'mechanics-motion',
+                icon: '🏃',
+                title: 'الميكانيكا - الحركة',
+                questions: [
+                    { q: 'جسم يتحرك بسرعة منتظمة مقدارها 20 م/ث، ما المسافة التي يقطعها في 5 ثوان؟', options: ['100 م', '80 م', '120 م', '150 م'], correct: 0, explanation: 'المسافة = السرعة × الزمن = 20 م/ث × 5 ث = 100 متر. هذا القانون الأساسي للحركة المنتظمة حيث السرعة ثابتة.' },
+                    { q: 'سيارة تسير بسرعة 72 كم/س، كم تساوي سرعتها بوحدة م/ث؟', options: ['20 م/ث', '25 م/ث', '30 م/ث', '15 م/ث'], correct: 0, explanation: 'للتحويل من كم/س إلى م/ث نقسم على 3.6 أو نضرب في 1000/3600. إذاً: 72 ÷ 3.6 = 20 م/ث' },
+                    { q: 'جسم ينطلق من السكون بتسارع منتظم 4 م/ث²، ما سرعته بعد 3 ثوان؟', options: ['12 م/ث', '8 م/ث', '16 م/ث', '20 م/ث'], correct: 0, explanation: 'السرعة النهائية = السرعة الابتدائية + التسارع × الزمن. بما أن الجسم ينطلق من السكون: ع = 0 + 4 × 3 = 12 م/ث' },
+                    { q: 'إذا كانت الإزاحة بالمتر والزمن بالثانية، فما وحدة التسارع؟', options: ['م/ث²', 'م/ث', 'م²/ث', 'ث/م'], correct: 0, explanation: 'التسارع = التغير في السرعة ÷ الزمن. السرعة وحدتها م/ث، فالتسارع = (م/ث) / ث = م/ث²' },
+                    { q: 'جسم يسقط سقوطاً حراً من ارتفاع معين (g = 10 م/ث²)، ما سرعته بعد ثانيتين؟', options: ['20 م/ث', '10 م/ث', '30 م/ث', '40 م/ث'], correct: 0, explanation: 'في السقوط الحر: السرعة = عجلة الجاذبية × الزمن = 10 × 2 = 20 م/ث (الجسم يبدأ من السكون)' },
+                    { q: 'المسافة التي يقطعها جسم يتحرك بسرعة ابتدائية 10 م/ث وتسارع 2 م/ث² خلال 4 ثوان:', options: ['56 م', '48 م', '64 م', '72 م'], correct: 0, explanation: 'المسافة = ع₀×ز + ½×ت×ز² = 10×4 + ½×2×16 = 40 + 16 = 56 متر' },
+                    { q: 'سيارة تتحرك بسرعة 30 م/ث، ثم تباطأت بتسارع سالب مقداره -5 م/ث²، ما الزمن اللازم لتوقفها؟', options: ['6 ثوان', '5 ثوان', '4 ثوان', '3 ثوان'], correct: 0, explanation: 'ع = ع₀ + ت×ز، عند التوقف ع=0، إذاً: 0 = 30 + (-5)×ز، ز = 30/5 = 6 ثوان' },
+                    { q: 'الإزاحة هي:', options: ['المسافة بين نقطة البداية والنهاية مع الاتجاه', 'طول المسار الكلي', 'السرعة × الزمن', 'التسارع × الزمن'], correct: 0, explanation: 'الإزاحة كمية متجهة تمثل أقصر مسافة بين نقطتي البداية والنهاية مع تحديد الاتجاه' },
+                    { q: 'جسم يتحرك بسرعة ابتدائية 15 م/ث، وبعد 5 ثوان أصبحت سرعته 40 م/ث، ما تسارعه؟', options: ['5 م/ث²', '8 م/ث²', '3 م/ث²', '7 م/ث²'], correct: 0, explanation: 'التسارع = (ع - ع₀) / ز = (40 - 15) / 5 = 25 / 5 = 5 م/ث²' },
+                    { q: 'السرعة اللحظية هي:', options: ['السرعة في لحظة معينة', 'متوسط السرعة', 'السرعة النهائية', 'السرعة الابتدائية'], correct: 0, explanation: 'السرعة اللحظية هي سرعة الجسم في لحظة محددة من الزمن، وتختلف عن متوسط السرعة' },
+                    { q: 'جسم يقطع 100 م في 20 ثانية، ما متوسط سرعته؟', options: ['5 م/ث', '10 م/ث', '2 م/ث', '20 م/ث'], correct: 0, explanation: 'متوسط السرعة = المسافة الكلية / الزمن الكلي = 100 / 20 = 5 م/ث' },
+                    { q: 'كرة تُقذف رأسياً لأعلى بسرعة 30 م/ث (g = 10 م/ث²)، ما أقصى ارتفاع تصله؟', options: ['45 م', '30 م', '60 م', '90 م'], correct: 0, explanation: 'عند أقصى ارتفاع: ع=0، باستخدام ع² = ع₀² - 2×ج×ف، 0 = 900 - 20×ف، ف = 45 متر' },
+                    { q: 'التسارع المنتظم يعني:', options: ['تغير السرعة بمعدل ثابت', 'سرعة ثابتة', 'حركة دائرية', 'عدم وجود حركة'], correct: 0, explanation: 'التسارع المنتظم يعني أن السرعة تتغير بمقدار ثابت في كل وحدة زمنية' },
+                    { q: 'جسم يسقط سقوطاً حراً من ارتفاع 80 متر (g = 10 م/ث²)، ما الزمن اللازم للوصول للأرض؟', options: ['4 ثوان', '8 ثوان', '2 ثوان', '16 ثوان'], correct: 0, explanation: 'ف = ½×ج×ز²، 80 = ½×10×ز²، 80 = 5ز²، ز² = 16، ز = 4 ثوان' },
+                    { q: 'عند رسم منحنى السرعة والزمن لحركة منتظمة، فإن الشكل يكون:', options: ['خط مستقيم أفقي', 'خط مستقيم مائل', 'منحنى', 'دائرة'], correct: 0, explanation: 'في الحركة المنتظمة السرعة ثابتة، لذا يكون الرسم البياني خط أفقي مستقيم' },
+                    { q: 'جسمان A و B ينطلقان من نفس النقطة. A بسرعة 10 m/s وتسارع 2 m/s²، و B بسرعة 20 m/s وتسارع -1 m/s². متى يلتقيان تقريباً؟', options: ['6.7 s', '5 s', '10 s', '3.3 s'], correct: 0, explanation: 'نساوي المسافتين: 10t + t² = 20t - 0.5t². بتنظيم المعادلة: 1.5t² - 10t = 0، t(1.5t - 10) = 0. الحل غير الصفري: t = 10/1.5 ≈ 6.7 s' },
+                    { q: 'قذيفة تطلق بزاوية 30° وسرعة ابتدائية 40 m/s (g=10 m/s²). ما المدى الأفقي تقريباً؟', options: ['138 m', '160 m', '120 m', '80 m'], correct: 0, explanation: 'المدى الأفقي R = v²sin(2θ)/g = (40)²×sin(60°)/10 = 1600×0.866/10 ≈ 138 m' },
+                    { q: 'في منحنى السرعة-الزمن، ماذا تمثل المساحة تحت المنحنى؟', options: ['الإزاحة', 'التسارع', 'السرعة', 'القوة'], correct: 0, explanation: 'المساحة تحت منحنى السرعة-الزمن = السرعة × الزمن = الإزاحة (التغير في الموضع)' },
+                    { q: 'سيارتان تسيران باتجاه بعضهما بسرعتين 20 m/s و 30 m/s، المسافة بينهما 500 m. متى يلتقيان؟', options: ['10 s', '12.5 s', '15 s', '8 s'], correct: 0, explanation: 'السرعة النسبية = 20 + 30 = 50 m/s (يقتربان من بعضهما). الزمن = المسافة/السرعة = 500/50 = 10 s' },
+                    { q: 'جسم يتحرك في مسار دائري نصف قطره 5 m ويكمل دورة كاملة في 2π s. ما سرعته الزاوية؟', options: ['1 rad/s', '2 rad/s', '0.5 rad/s', '5 rad/s'], correct: 0, explanation: 'السرعة الزاوية ω = 2π/T = 2π/(2π) = 1 rad/s' }
+                ]
+            },
+            {
+                id: 'mechanics-forces',
+                icon: '⚙️',
+                title: 'الميكانيكا - القوى والحركة',
+                questions: [
+                    { q: 'قوة مقدارها 40 نيوتن تؤثر على جسم كتلته 5 كجم، ما مقدار تسارعه؟', options: ['8 م/ث²', '6 م/ث²', '10 م/ث²', '12 م/ث²'], correct: 0, explanation: 'قانون نيوتن الثاني: القوة = الكتلة × التسارع. إذاً: التسارع = القوة ÷ الكتلة = 40 ÷ 5 = 8 م/ث²' },
+                    { q: 'وفقاً لقانون نيوتن الثالث، إذا أثر جسم A بقوة على جسم B فإن:', options: ['B يؤثر على A بقوة مساوية ومعاكسة', 'B يؤثر على A بقوة أكبر', 'B لا يؤثر على A', 'B يؤثر على A بقوة أصغر'], correct: 0, explanation: 'قانون نيوتن الثالث (الفعل ورد الفعل): لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه.' },
+                    { q: 'وزن جسم كتلته 10 كجم على سطح الأرض (g = 10 م/ث²) يساوي:', options: ['100 نيوتن', '10 نيوتن', '1000 نيوتن', '50 نيوتن'], correct: 0, explanation: 'الوزن = الكتلة × عجلة الجاذبية = 10 كجم × 10 م/ث² = 100 نيوتن. الوزن قوة تُقاس بالنيوتن.' },
+                    { q: 'معامل الاحتكاك الحركي دائماً:', options: ['أقل من معامل الاحتكاك السكوني', 'أكبر من معامل الاحتكاك السكوني', 'مساوي لمعامل الاحتكاك السكوني', 'ضعف معامل الاحتكاك السكوني'], correct: 0, explanation: 'معامل الاحتكاك الحركي دائماً أصغر من السكوني لأن تحريك الجسم أسهل من بدء حركته من السكون.' },
+                    { q: 'القصور الذاتي لجسم يعتمد على:', options: ['كتلة الجسم', 'سرعة الجسم', 'حجم الجسم', 'شكل الجسم'], correct: 0, explanation: 'القصور الذاتي هو مقاومة الجسم لتغيير حالته الحركية، ويعتمد فقط على الكتلة (قانون نيوتن الأول).' },
+                    { q: 'قانون نيوتن الثاني ينص على أن:', options: ['القوة = الكتلة × التسارع', 'القوة = الكتلة / التسارع', 'القوة = التسارع / الكتلة', 'القوة = الكتلة + التسارع'], correct: 0, explanation: 'قانون نيوتن الثاني: ق = ك × ت (القوة المحصلة = الكتلة × التسارع)' },
+                    { q: 'قوة الاحتكاك تعتمد على:', options: ['القوة العمودية ومعامل الاحتكاك', 'السرعة فقط', 'المسافة فقط', 'الزمن فقط'], correct: 0, explanation: 'قوة الاحتكاك = معامل الاحتكاك × القوة العمودية (ق_احتكاك = μ × ق_عمودية)' },
+                    { q: 'إذا كانت القوى المؤثرة على جسم متوازنة، فإن الجسم:', options: ['يبقى في حالة سكون أو يتحرك بسرعة منتظمة', 'يتسارع', 'يتوقف فوراً', 'يدور حول نفسه'], correct: 0, explanation: 'عند توازن القوى (المحصلة = صفر)، الجسم إما ساكن أو يتحرك بسرعة منتظمة (قانون نيوتن الأول)' },
+                    { q: 'قوة الجاذبية الأرضية تؤثر:', options: ['على جميع الأجسام نحو مركز الأرض', 'على الأجسام الثقيلة فقط', 'على الأجسام الخفيفة فقط', 'لا تؤثر على الأجسام'], correct: 0, explanation: 'قوة الجاذبية تؤثر على جميع الأجسام بغض النظر عن كتلتها، وتتجه نحو مركز الأرض' },
+                    { q: 'قوة الشد في حبل متصل بجسم معلق تساوي:', options: ['وزن الجسم', 'كتلة الجسم', 'ضعف وزن الجسم', 'نصف وزن الجسم'], correct: 0, explanation: 'في حالة السكون أو الحركة المنتظمة، قوة الشد = الوزن (لتحقيق التوازن)' },
+                    { q: 'قانون نيوتن الأول يسمى أيضاً:', options: ['قانون القصور الذاتي', 'قانون التسارع', 'قانون الفعل ورد الفعل', 'قانون الجاذبية'], correct: 0, explanation: 'قانون نيوتن الأول يسمى قانون القصور الذاتي: الجسم يبقى على حالته ما لم تؤثر عليه قوة خارجية' },
+                    { q: 'الكتلة هي مقياس لـ:', options: ['كمية المادة في الجسم', 'قوة الجاذبية', 'الحجم', 'الوزن'], correct: 0, explanation: 'الكتلة هي كمية المادة في الجسم وتُقاس بالكيلوجرام، وهي ثابتة لا تتغير بتغير المكان' },
+                    { q: 'إذا ضاعفنا كتلة الجسم مع بقاء القوة ثابتة، فإن التسارع:', options: ['يصبح نصف ما كان عليه', 'يتضاعف', 'يبقى ثابتاً', 'يصبح صفراً'], correct: 0, explanation: 'من قانون نيوتن الثاني: ت = ق/ك. إذا تضاعفت الكتلة (×2) والقوة ثابتة، التسارع = ق/(2ك) = ½ت' },
+                    { q: 'القوة المحصلة على جسم يتحرك بسرعة منتظمة تساوي:', options: ['صفر', 'الكتلة × السرعة', 'الكتلة × التسارع', 'الوزن'], correct: 0, explanation: 'السرعة المنتظمة تعني التسارع = صفر، وبالتالي القوة المحصلة = ك × 0 = صفر' },
+                    { q: 'على سطح القمر، وزن الجسم:', options: ['يقل بينما تبقى كتلته ثابتة', 'يزداد بينما تبقى كتلته ثابتة', 'يبقى ثابتاً', 'يصبح صفراً'], correct: 0, explanation: 'الكتلة ثابتة، لكن الوزن = ك×ج، وعجلة الجاذبية على القمر أقل (⅙ جاذبية الأرض)، فالوزن يقل' },
+                    { q: 'جسم كتلته 10 kg على سطح أفقي، معامل الاحتكاك السكوني 0.3 (g=10 m/s²). ما أقل قوة أفقية لتحريكه؟', options: ['30 N', '20 N', '40 N', '50 N'], correct: 0, explanation: 'القوة اللازمة = قوة الاحتكاك السكوني القصوى = μₛ×N = 0.3 × (10×10) = 30 N' },
+                    { q: 'جسم كتلته 2 kg معلق بحبلين يصنعان زاوية 60° مع الأفقي. ما الشد في كل حبل تقريباً (g=10 m/s²)؟', options: ['11.5 N', '10 N', '20 N', '15 N'], correct: 0, explanation: 'توازن القوى رأسياً: 2T·sin(60°) = mg. إذاً: T = 20/(2×0.866) ≈ 11.5 N' },
+                    { q: 'في نظام بكرتين متحركتين، القوة اللازمة لرفع جسم كتلته 100 kg (بإهمال الاحتكاك، g=10 m/s²):',options: ['500 N', '1000 N', '250 N', '2000 N'], correct: 0, explanation: 'الفائدة الميكانيكية لبكرتين = 2. القوة المطلوبة = الوزن/2 = 1000/2 = 500 N' },
+                    { q: 'قوتان متعامدتان 3 N و 4 N تؤثران على جسم. ما محصلة القوتين؟', options: ['5 N', '7 N', '3.5 N', '1 N'], correct: 0, explanation: 'القوتان متعامدتان، فالمحصلة = √(3² + 4²) = √(9 + 16) = √25 = 5 N' },
+                    { q: 'جسم على مستوى مائل بزاوية 30°، كتلته 10 kg (g=10 m/s²). ما مركبة الوزن الموازية للمستوى؟', options: ['50 N', '100 N', '86.6 N', '30 N'], correct: 0, explanation: 'المركبة الموازية = mg·sin(θ) = 10×10×sin(30°) = 100×0.5 = 50 N' }
+                ]
+            },
+            {
+                id: 'energy-work',
+                icon: '⚡',
+                title: 'الطاقة والشغل والقدرة',
+                questions: [
+                    { q: 'شغل قوة مقدارها 50 نيوتن تحرك جسماً مسافة 10 م في اتجاهها يساوي:', options: ['500 جول', '5 جول', '50 جول', '5000 جول'], correct: 0, explanation: 'الشغل = القوة × الإزاحة × جتا الزاوية. عندما تكون القوة في نفس اتجاه الحركة: ش = 50 × 10 = 500 جول' },
+                    { q: 'طاقة الوضع لجسم كتلته 2 كجم على ارتفاع 5 م (g = 10 م/ث²) تساوي:', options: ['100 جول', '10 جول', '50 جول', '200 جول'], correct: 0, explanation: 'طاقة الوضع = الكتلة × عجلة الجاذبية × الارتفاع = 2 × 10 × 5 = 100 جول' },
+                    { q: 'طاقة الحركة لجسم كتلته 4 كجم يتحرك بسرعة 5 م/ث تساوي:', options: ['50 جول', '40 جول', '100 جول', '25 جول'], correct: 0, explanation: 'طاقة الحركة = ½ × الكتلة × مربع السرعة = ½ × 4 × 5² = ½ × 4 × 25 = 50 جول' },
+                    { q: 'وحدة قياس القدرة في النظام الدولي هي:', options: ['الواط', 'الجول', 'النيوتن', 'الكيلوواط ساعة'], correct: 0, explanation: 'القدرة = الشغل ÷ الزمن. وحدتها في النظام الدولي هي الواط (Watt) = جول/ثانية' },
+                    { q: 'الشغل المبذول بواسطة قوة عمودية على اتجاه الحركة يساوي:', options: ['صفر', 'القوة × الإزاحة', 'نصف القوة × الإزاحة', 'ضعف القوة × الإزاحة'], correct: 0, explanation: 'الشغل = ق × ف × جتا90° = ق × ف × 0 = صفر. القوة العمودية على الحركة لا تبذل شغلاً' },
+                    { q: 'آلة كفاءتها 80%، إذا كان الشغل المبذول عليها 1000 جول، فالشغل الناتج يساوي:', options: ['800 جول', '1000 جول', '200 جول', '1200 جول'], correct: 0, explanation: 'الكفاءة = (الشغل الناتج / الشغل المبذول) × 100. إذاً: الشغل الناتج = 0.80 × 1000 = 800 جول' },
+                    { q: 'قانون حفظ الطاقة ينص على أن:', options: ['الطاقة لا تفنى ولا تستحدث', 'الطاقة تتناقص دائماً', 'الطاقة تزداد دائماً', 'الطاقة تتحول إلى كتلة'], correct: 0, explanation: 'قانون حفظ الطاقة: الطاقة الكلية في نظام معزول ثابتة، لا تفنى ولا تُستحدث بل تتحول من شكل لآخر.' },
+                    { q: 'القدرة تساوي:', options: ['الشغل / الزمن', 'الشغل × الزمن', 'القوة × المسافة', 'الطاقة × السرعة'], correct: 0, explanation: 'القدرة = الشغل المبذول / الزمن المستغرق. وحدتها الواط (جول/ثانية)' },
+                    { q: 'محرك قدرته 1000 واط يعمل لمدة 10 ثوان، ما الشغل المبذول؟', options: ['10000 جول', '1000 جول', '100 جول', '100000 جول'], correct: 0, explanation: 'الشغل = القدرة × الزمن = 1000 واط × 10 ث = 10000 جول' },
+                    { q: 'عندما يسقط جسم من ارتفاع معين، فإن طاقة الوضع:', options: ['تتحول إلى طاقة حركة', 'تبقى ثابتة', 'تختفي', 'تتحول إلى كتلة'], correct: 0, explanation: 'أثناء السقوط، تتحول طاقة الوضع تدريجياً إلى طاقة حركة، والطاقة الميكانيكية الكلية تبقى ثابتة' },
+                    { q: 'الطاقة الميكانيكية الكلية للجسم تساوي:', options: ['مجموع طاقتي الوضع والحركة', 'الفرق بين طاقتي الوضع والحركة', 'طاقة الوضع فقط', 'طاقة الحركة فقط'], correct: 0, explanation: 'الطاقة الميكانيكية الكلية = طاقة الوضع + طاقة الحركة' },
+                    { q: '1 كيلوواط ساعة تساوي:', options: ['3.6 مليون جول', '1000 جول', '360 جول', '1 مليون جول'], correct: 0, explanation: '1 كيلوواط ساعة = 1000 واط × 3600 ثانية = 3,600,000 جول = 3.6 مليون جول' },
+                    { q: 'إذا تضاعفت سرعة جسم، فإن طاقة حركته:', options: ['تصبح أربعة أمثال', 'تتضاعف', 'تبقى ثابتة', 'تنخفض للنصف'], correct: 0, explanation: 'ط.ح = ½كع². إذا تضاعفت السرعة (×2)، ط.ح = ½ك(2ع)² = ½ك×4ع² = 4×(½كع²)' },
+                    { q: 'البكرة والرافعة من الآلات البسيطة التي:', options: ['تقلل القوة المبذولة', 'تزيد الشغل', 'تخلق طاقة', 'تلغي الاحتكاك'], correct: 0, explanation: 'الآلات البسيطة تقلل القوة المبذولة لكنها لا تقلل الشغل (الفائدة الميكانيكية)' },
+                    { q: 'طاقة الوضع المرنة توجد في:', options: ['الزنبرك المضغوط أو المشدود', 'الجسم الساكن', 'الجسم المتحرك', 'السوائل فقط'], correct: 0, explanation: 'طاقة الوضع المرنة تُخزن في الأجسام المرنة عند تشوهها (كالزنبرك المضغوط أو المشدود)' },
+                    { q: 'زنبرك ثابت مرونته 200 N/m يُضغط بمقدار 0.5 m. ما طاقة الوضع المرنة المخزنة؟', options: ['25 J', '50 J', '100 J', '12.5 J'], correct: 0, explanation: 'طاقة الوضع المرنة PE = ½kx² = ½ × 200 × (0.5)² = ½ × 200 × 0.25 = 25 J' },
+                    { q: 'كرة كتلتها 0.5 kg تسقط من ارتفاع 20 m وترتد لارتفاع 15 m (g=10 m/s²). ما الطاقة المفقودة؟', options: ['25 J', '50 J', '75 J', '100 J'], correct: 0, explanation: 'الطاقة المفقودة = mg(h₁-h₂) = 0.5 × 10 × (20-15) = 0.5 × 10 × 5 = 25 J' },
+                    { q: 'جسم كتلته 2 kg يتحرك بسرعة 5 m/s على سطح به احتكاك μ=0.2 (g=10 m/s²). ما المسافة قبل التوقف؟', options: ['6.25 m', '5 m', '10 m', '12.5 m'], correct: 0, explanation: 'الطاقة الحركية = شغل الاحتكاك: ½mv² = μmg×d. إذاً: d = v²/(2μg) = 25/(2×0.2×10) = 25/4 = 6.25 m' },
+                    { q: 'مضخة ترفع 1000 kg من الماء إلى ارتفاع 10 m في 50 s (g=10 m/s²). ما قدرة المضخة؟', options: ['2000 W', '1000 W', '4000 W', '500 W'], correct: 0, explanation: 'القدرة P = الشغل/الزمن = mgh/t = 1000×10×10/50 = 100000/50 = 2000 W' },
+                    { q: 'في تصادم مرن تام بين جسمين، أي من التالي محفوظ؟', options: ['الزخم والطاقة الحركية معاً', 'الزخم فقط', 'الطاقة الحركية فقط', 'لا شيء محفوظ'], correct: 0, explanation: 'في التصادم المرن: يُحفظ الزخم (دائماً في كل التصادمات) وتُحفظ الطاقة الحركية (خاصية التصادم المرن)' }
+                ]
+            },
+            {
+                id: 'electricity-static',
+                icon: '🔋',
+                title: 'الكهرباء الساكنة',
+                questions: [
+                    { q: 'الشحنة الكهربائية تقاس بوحدة:', options: ['الكولوم', 'الأمبير', 'الفولت', 'الأوم'], correct: 0, explanation: 'الكولوم (Coulomb) هي وحدة قياس الشحنة الكهربائية في النظام الدولي، ورمزها C' },
+                    { q: 'قوة التجاذب أو التنافر بين شحنتين تتناسب طردياً مع:', options: ['حاصل ضرب الشحنتين', 'مجموع الشحنتين', 'الفرق بين الشحنتين', 'قسمة إحدى الشحنتين على الأخرى'], correct: 0, explanation: 'قانون كولوم: القوة = ثابت × (ش1 × ش2) / مربع المسافة. القوة تتناسب طردياً مع حاصل ضرب الشحنتين.' },
+                    { q: 'إذا تضاعفت المسافة بين شحنتين، فإن القوة بينهما:', options: ['تصبح ربع ما كانت عليه', 'تصبح نصف ما كانت عليه', 'تتضاعف', 'تبقى ثابتة'], correct: 0, explanation: 'حسب قانون كولوم، القوة تتناسب عكسياً مع مربع المسافة. إذا تضاعفت المسافة (×2)، القوة = 1/(2²) = ¼' },
+                    { q: 'المجال الكهربائي يعرف بأنه:', options: ['القوة المؤثرة على وحدة الشحنات الموجبة', 'القوة الكلية في الفراغ', 'الطاقة الكهربائية', 'التيار الكهربائي'], correct: 0, explanation: 'المجال الكهربائي = القوة / الشحنة الاختبارية الموجبة. هو القوة المؤثرة على وحدة الشحنات الموجبة.' },
+                    { q: 'الجهد الكهربائي هو:', options: ['طاقة الوضع لوحدة الشحنات', 'القوة على وحدة الشحنات', 'الشحنة الكلية', 'المجال الكهربائي'], correct: 0, explanation: 'الجهد الكهربائي = طاقة الوضع الكهربائية / الشحنة. وحدته الفولت' },
+                    { q: 'قانون كولوم ينطبق على:', options: ['الشحنات الساكنة', 'الشحنات المتحركة فقط', 'المغناطيسات', 'الموجات'], correct: 0, explanation: 'قانون كولوم يصف القوة بين الشحنات الكهربائية الساكنة (الكهرباء الساكنة)' },
+                    { q: 'الشحنات المتشابهة:', options: ['تتنافر', 'تتجاذب', 'لا تتأثر ببعضها', 'تلتصق ببعضها'], correct: 0, explanation: 'الشحنات المتشابهة (موجبة-موجبة أو سالبة-سالبة) تتنافر، بينما المختلفة تتجاذب.' },
+                    { q: 'المكثف الكهربائي يستخدم لـ:', options: ['تخزين الشحنات الكهربائية', 'توليد الكهرباء', 'قياس التيار', 'قياس المقاومة'], correct: 0, explanation: 'المكثف (المواسع) يخزن الشحنات الكهربائية والطاقة الكهربائية' },
+                    { q: 'سعة المكثف تقاس بوحدة:', options: ['الفاراد', 'الكولوم', 'الفولت', 'الأوم'], correct: 0, explanation: 'الفاراد (Farad) هي وحدة قياس السعة الكهربائية للمكثف' },
+                    { q: 'خطوط المجال الكهربائي:', options: ['تنطلق من الشحنة الموجبة وتنتهي عند السالبة', 'تنطلق من السالبة وتنتهي عند الموجبة', 'دوائر مغلقة', 'عشوائية'], correct: 0, explanation: 'خطوط المجال الكهربائي تخرج من الشحنات الموجبة وتدخل إلى الشحنات السالبة' },
+                    { q: 'البرق ظاهرة كهربائية ناتجة عن:', options: ['تفريغ كهربائي بين السحب والأرض', 'احتكاك الهواء', 'المجال المغناطيسي', 'الضغط الجوي'], correct: 0, explanation: 'البرق يحدث بسبب التفريغ الكهربائي الضخم بين السحب المشحونة والأرض' },
+                    { q: 'عند دلك ساق زجاج بالحرير، فإن الساق:', options: ['يكتسب شحنة موجبة', 'يكتسب شحنة سالبة', 'يبقى متعادلاً', 'يفقد كتلته'], correct: 0, explanation: 'عند دلك الزجاج بالحرير، ينتقل إلكترونات من الزجاج إلى الحرير، فيصبح الزجاج موجب الشحنة' }
+                ]
+            },
+            {
+                id: 'electricity-current',
+                icon: '🔌',
+                title: 'الكهرباء التيارية',
+                questions: [
+                    { q: 'شدة التيار الكهربائي تقاس بوحدة:', options: ['الأمبير', 'الفولت', 'الأوم', 'الواط'], correct: 0, explanation: 'الأمبير (Ampere) هي وحدة قياس شدة التيار الكهربائي، ورمزها A' },
+                    { q: 'المقاومة الكهربائية تقاس بوحدة:', options: ['الأوم', 'الأمبير', 'الفولت', 'الكولوم'], correct: 0, explanation: 'الأوم (Ohm) هي وحدة قياس المقاومة الكهربائية، ورمزها Ω' },
+                    { q: 'وفقاً لقانون أوم، فإن V = I × R حيث V هي:', options: ['فرق الجهد', 'السرعة', 'الحجم', 'القدرة'], correct: 0, explanation: 'قانون أوم: فرق الجهد (V) = شدة التيار (I) × المقاومة (R). V تعني Voltage أي الجهد الكهربائي' },
+                    { q: 'عند توصيل مقاومتين على التوالي، فإن المقاومة المكافئة تساوي:', options: ['مجموع المقاومتين', 'حاصل ضرب المقاومتين', 'مقلوب مجموع المقاومتين', 'الفرق بين المقاومتين'], correct: 0, explanation: 'في التوصيل على التوالي: المقاومة الكلية = م1 + م2 + م3 + ... (مجموع المقاومات)' },
+                    { q: 'القدرة الكهربائية تساوي:', options: ['الجهد × التيار', 'الجهد / التيار', 'التيار / الجهد', 'الجهد + التيار'], correct: 0, explanation: 'القدرة الكهربائية P = V × I (الجهد × التيار). يمكن أيضاً حسابها: P = I²R أو P = V²/R' },
+                    { q: 'تيار شدته 5 أمبير يمر في مقاومة 20 أوم، فرق الجهد يساوي:', options: ['100 فولت', '4 فولت', '25 فولت', '15 فولت'], correct: 0, explanation: 'قانون أوم: V = I × R = 5 × 20 = 100 فولت' },
+                    { q: 'عند توصيل مقاومتين على التوازي، فإن المقاومة المكافئة:', options: ['أقل من أصغر مقاومة', 'أكبر من أكبر مقاومة', 'تساوي مجموع المقاومتين', 'تساوي متوسط المقاومتين'], correct: 0, explanation: 'في التوازي: 1/م_كلية = 1/م1 + 1/م2. المقاومة الكلية دائماً أقل من أصغر مقاومة في الدائرة.' },
+                    { q: 'التيار الكهربائي هو:', options: ['حركة الشحنات الكهربائية', 'القوة الكهربائية', 'الطاقة الكهربائية', 'المقاومة الكهربائية'], correct: 0, explanation: 'التيار الكهربائي هو حركة انسيابية للشحنات الكهربائية (الإلكترونات) في موصل' },
+                    { q: 'المصهر (الفيوز) يستخدم لـ:', options: ['حماية الدائرة من التيار الزائد', 'زيادة التيار', 'تقليل الجهد', 'قياس المقاومة'], correct: 0, explanation: 'المصهر (الفيوز) ينصهر عند مرور تيار زائد، فيقطع الدائرة ويحميها من التلف' },
+                    { q: 'مقاومة السلك تتناسب طردياً مع:', options: ['طوله', 'مساحة مقطعه', 'قطره', 'كتلته'], correct: 0, explanation: 'المقاومة = المقاومية × الطول / مساحة المقطع. المقاومة تزداد بزيادة الطول' },
+                    { q: 'مقاومة السلك تتناسب عكسياً مع:', options: ['مساحة مقطعه', 'طوله', 'مقاوميته', 'كثافته'], correct: 0, explanation: 'المقاومة تتناسب عكسياً مع مساحة المقطع. كلما زادت المساحة، قلت المقاومة' },
+                    { q: 'الأميتر جهاز يستخدم لقياس:', options: ['شدة التيار', 'فرق الجهد', 'المقاومة', 'القدرة'], correct: 0, explanation: 'الأميتر (Ammeter) يقيس شدة التيار الكهربائي بوحدة الأمبير' },
+                    { q: 'الفولتميتر جهاز يستخدم لقياس:', options: ['فرق الجهد', 'شدة التيار', 'المقاومة', 'الشحنة'], correct: 0, explanation: 'الفولتميتر (Voltmeter) يقيس فرق الجهد الكهربائي بوحدة الفولت' },
+                    { q: 'الأميتر يوصل في الدائرة:', options: ['على التوالي', 'على التوازي', 'منفصلاً', 'بأي طريقة'], correct: 0, explanation: 'الأميتر يوصل على التوالي مع المقاومة المراد قياس التيار المار بها' },
+                    { q: 'الفولتميتر يوصل في الدائرة:', options: ['على التوازي', 'على التوالي', 'منفصلاً', 'بأي طريقة'], correct: 0, explanation: 'الفولتميتر يوصل على التوازي مع المقاومة المراد قياس فرق الجهد عليها' },
+                    { q: 'البطارية مصدر لـ:', options: ['فرق الجهد', 'المقاومة', 'التيار فقط', 'الشحنات'], correct: 0, explanation: 'البطارية مصدر لفرق الجهد (القوة الدافعة الكهربائية) التي تدفع التيار في الدائرة' },
+                    { q: 'القدرة الكهربائية المستهلكة في مقاومة تساوي أيضاً:', options: ['I² × R', 'I / R', 'V / I', 'R / I'], correct: 0, explanation: 'القدرة = I²R أو V²/R أو V×I (كلها صيغ صحيحة لحساب القدرة)' },
+                    { q: 'عند زيادة درجة حرارة الموصل المعدني، فإن مقاومته:', options: ['تزداد', 'تقل', 'تبقى ثابتة', 'تصبح صفراً'], correct: 0, explanation: 'مقاومة المعادن تزداد بزيادة درجة الحرارة بسبب زيادة اهتزاز الذرات وإعاقة حركة الإلكترونات' },
+                    { q: 'ثلاث مقاومات 6Ω، 12Ω، 4Ω موصلة على التوازي. ما المقاومة المكافئة؟', options: ['2Ω', '3Ω', '1.5Ω', '4Ω'], correct: 0, explanation: '1/R = 1/6 + 1/12 + 1/4 = 2/12 + 1/12 + 3/12 = 6/12 = 1/2. إذاً R = 2Ω' },
+                    { q: 'بطارية جهدها 12V موصلة بمقاومتين 4Ω و 8Ω على التوالي. ما القدرة الكلية المستهلكة؟', options: ['12W', '24W', '6W', '18W'], correct: 0, explanation: 'R كلية = 4+8 = 12Ω. التيار I = V/R = 12/12 = 1A. القدرة P = VI = 12×1 = 12W (أو P = I²R = 1×12 = 12W)' },
+                    { q: 'دائرة كهربائية تحتوي على مقاومة 10Ω يمر بها تيار 2A. إذا أضيفت مقاومة 10Ω أخرى على التوازي، ما التيار الكلي؟', options: ['4A', '2A', '3A', '1A'], correct: 0, explanation: 'المقاومة المكافئة = 10/2 = 5Ω. بنفس الجهد V=IR=2×10=20V، التيار الجديد I=V/R=20/5=4A' },
+                    { q: 'سلك طوله 2m ومساحة مقطعه 0.5mm² ومقاوميته 1.7×10⁻⁸ Ω·m. ما مقاومته تقريباً؟', options: ['0.068Ω', '0.034Ω', '0.17Ω', '0.85Ω'], correct: 0, explanation: 'R = ρL/A = (1.7×10⁻⁸×2)/(0.5×10⁻⁶) = 3.4×10⁻⁸/0.5×10⁻⁶ = 0.068Ω' },
+                    { q: 'جهاز كهربائي قدرته 1500W يعمل على جهد 220V. ما شدة التيار المار به تقريباً؟', options: ['6.8A', '5.5A', '10A', '3.4A'], correct: 0, explanation: 'P = VI، إذاً I = P/V = 1500/220 ≈ 6.8A' }
+                ]
+            },
+            {
+                id: 'magnetism',
+                icon: '🧲',
+                title: 'المغناطيسية والكهرومغناطيسية',
+                questions: [
+                    { q: 'الأقطاب المتشابهة في المغناطيس:', options: ['تتنافر', 'تتجاذب', 'لا تتأثر ببعضها', 'تلغي بعضها'], correct: 0, explanation: 'الأقطاب المتشابهة (شمالي-شمالي أو جنوبي-جنوبي) تتنافر، بينما المختلفة (شمالي-جنوبي) تتجاذب.' },
+                    { q: 'المجال المغناطيسي حول سلك يمر به تيار كهربائي يكون:', options: ['دوائر متحدة المركز', 'خطوط مستقيمة', 'خطوط متوازية', 'عشوائياً'], correct: 0, explanation: 'المجال المغناطيسي حول سلك مستقيم يحمل تياراً يكون على شكل دوائر متحدة المركز حول السلك.' },
+                    { q: 'القوة المؤثرة على سلك يمر به تيار موضوع في مجال مغناطيسي تتناسب مع:', options: ['شدة التيار وشدة المجال', 'شدة التيار فقط', 'شدة المجال فقط', 'مربع شدة التيار'], correct: 0, explanation: 'القوة المغناطيسية = شدة التيار × طول السلك × شدة المجال × جا الزاوية' },
+                    { q: 'الحث الكهرومغناطيسي يحدث عندما:', options: ['يتغير الفيض المغناطيسي', 'يكون المجال المغناطيسي ثابتاً', 'تكون السرعة ثابتة', 'لا يوجد مجال مغناطيسي'], correct: 0, explanation: 'قانون فاراداي: يتولد تيار حثي عندما يتغير الفيض المغناطيسي المار خلال ملف أو موصل.' },
+                    { q: 'وحدة قياس الفيض المغناطيسي:', options: ['الويبر', 'التسلا', 'الجاوس', 'الأمبير'], correct: 0, explanation: 'الويبر (Weber) هي وحدة قياس الفيض المغناطيسي، ورمزها Wb' },
+                    { q: 'المحول الكهربائي يعمل على مبدأ:', options: ['الحث الكهرومغناطيسي', 'قانون أوم', 'قانون كولوم', 'الاحتكاك'], correct: 0, explanation: 'المحول الكهربائي يعمل بمبدأ الحث الكهرومغناطيسي، حيث يتغير الفيض في الملف الابتدائي فيحث تياراً في الثانوي.' },
+                    { q: 'المولد الكهربائي يحول:', options: ['الطاقة الميكانيكية إلى كهربائية', 'الطاقة الكهربائية إلى ميكانيكية', 'الطاقة الحرارية إلى كهربائية', 'الطاقة الكيميائية إلى كهربائية'], correct: 0, explanation: 'المولد يحول الطاقة الميكانيكية (الحركة) إلى طاقة كهربائية عن طريق الحث الكهرومغناطيسي.' },
+                    { q: 'المحرك الكهربائي يحول:', options: ['الطاقة الكهربائية إلى ميكانيكية', 'الطاقة الميكانيكية إلى كهربائية', 'الطاقة الحرارية إلى ميكانيكية', 'الطاقة الكيميائية إلى ميكانيكية'], correct: 0, explanation: 'المحرك الكهربائي يحول الطاقة الكهربائية إلى طاقة حركية (ميكانيكية)' },
+                    { q: 'قاعدة اليد اليمنى تستخدم لتحديد:', options: ['اتجاه المجال المغناطيسي حول سلك', 'شدة التيار', 'المقاومة', 'فرق الجهد'], correct: 0, explanation: 'قاعدة اليد اليمنى تحدد اتجاه المجال المغناطيسي حول سلك يمر به تيار' },
+                    { q: 'الملف اللولبي الذي يمر به تيار يشبه:', options: ['مغناطيساً قضيبياً', 'مكثفاً', 'مقاومة', 'بطارية'], correct: 0, explanation: 'الملف اللولبي (السولينويد) عند مرور تيار به يصبح مغناطيساً كهربائياً شبيهاً بالمغناطيس القضيبي' },
+                    { q: 'إذا قطع موصل خطوط المجال المغناطيسي، فإنه:', options: ['يتولد فيه تيار كهربائي', 'يفقد مقاومته', 'ينصهر', 'لا يحدث شيء'], correct: 0, explanation: 'عند قطع موصل لخطوط المجال المغناطيسي، يتولد فيه قوة دافعة كهربائية وتيار حثي (الحث الكهرومغناطيسي)' },
+                    { q: 'التيار الكهربائي المتردد:', options: ['يتغير اتجاهه دورياً', 'ثابت الاتجاه', 'ليس له اتجاه', 'يتناقص باستمرار'], correct: 0, explanation: 'التيار المتردد (AC) يتغير اتجاهه بشكل دوري (50 أو 60 مرة في الثانية حسب البلد)' }
+                ]
+            },
+            {
+                id: 'waves-sound',
+                icon: '🌊',
+                title: 'الموجات والصوت',
+                questions: [
+                    { q: 'سرعة الصوت في الهواء تقريباً:', options: ['340 م/ث', '3000 م/ث', '3×10⁸ م/ث', '1500 م/ث'], correct: 0, explanation: 'سرعة الصوت في الهواء عند درجة حرارة الغرفة تقريباً 340 م/ث (أو 343 م/ث بدقة أكبر).' },
+                    { q: 'العلاقة بين سرعة الموجة (v) والتردد (f) والطول الموجي (λ) هي:', options: ['v = f × λ', 'v = f / λ', 'v = λ / f', 'v = f + λ'], correct: 0, explanation: 'العلاقة الأساسية للموجات: السرعة = التردد × الطول الموجي (v = f × λ)' },
+                    { q: 'التردد يقاس بوحدة:', options: ['الهرتز', 'المتر', 'الثانية', 'الديسيبل'], correct: 0, explanation: 'الهرتز (Hertz) هي وحدة قياس التردد، وتعني دورة واحدة في الثانية' },
+                    { q: 'موجة ترددها 50 هرتز وطولها الموجي 4 متر، سرعتها تساوي:', options: ['200 م/ث', '12.5 م/ث', '54 م/ث', '46 م/ث'], correct: 0, explanation: 'السرعة = التردد × الطول الموجي = 50 × 4 = 200 م/ث' },
+                    { q: 'الموجات الطولية تتحرك فيها الجزيئات:', options: ['في نفس اتجاه انتشار الموجة', 'عمودياً على اتجاه انتشار الموجة', 'في جميع الاتجاهات', 'لا تتحرك'], correct: 0, explanation: 'الموجات الطولية (مثل الصوت): الجزيئات تتذبذب في نفس اتجاه انتشار الموجة (تضاغط وتخلخل).' },
+                    { q: 'الصدى ينتج عن:', options: ['انعكاس الموجات الصوتية', 'انكسار الموجات الصوتية', 'حيود الموجات الصوتية', 'تداخل الموجات الصوتية'], correct: 0, explanation: 'الصدى هو انعكاس الموجات الصوتية عن سطح بعيد، فنسمع الصوت مرة أخرى بعد فترة زمنية.' },
+                    { q: 'الموجات المستعرضة تتحرك فيها الجزيئات:', options: ['عمودياً على اتجاه انتشار الموجة', 'في نفس اتجاه انتشار الموجة', 'بشكل دائري', 'لا تتحرك'], correct: 0, explanation: 'الموجات المستعرضة: الجزيئات تتذبذب عمودياً على اتجاه انتشار الموجة (مثل موجات الماء)' },
+                    { q: 'الموجات الصوتية هي موجات:', options: ['طولية ميكانيكية', 'مستعرضة كهرومغناطيسية', 'طولية كهرومغناطيسية', 'مستعرضة ميكانيكية'], correct: 0, explanation: 'الموجات الصوتية طولية (حركة الجزيئات موازية لاتجاه الموجة) وميكانيكية (تحتاج وسط مادي)' },
+                    { q: 'الصوت لا ينتقل في:', options: ['الفراغ', 'الهواء', 'الماء', 'المعادن'], correct: 0, explanation: 'الصوت موجة ميكانيكية تحتاج وسط مادي للانتقال. لا يمكنه الانتقال في الفراغ (لا يوجد جزيئات).' },
+                    { q: 'سرعة الصوت في الماء:', options: ['أكبر منها في الهواء', 'أقل منها في الهواء', 'مساوية لها في الهواء', 'صفر'], correct: 0, explanation: 'سرعة الصوت في الماء (≈1500 م/ث) أكبر بكثير من سرعته في الهواء (≈340 م/ث)' },
+                    { q: 'الزمن الدوري للموجة هو:', options: ['الزمن اللازم لإتمام دورة واحدة', 'عدد الدورات في الثانية', 'المسافة بين قمتين', 'سرعة انتشار الموجة'], correct: 0, explanation: 'الزمن الدوري (T) هو الزمن اللازم لإتمام دورة كاملة واحدة، ويُقاس بالثانية' },
+                    { q: 'العلاقة بين التردد والزمن الدوري:', options: ['f = 1/T', 'f = T', 'f = T²', 'f = 2T'], correct: 0, explanation: 'التردد = 1 / الزمن الدوري (f = 1/T). إذا كان T = 0.01 ث، فالتردد = 100 هرتز' },
+                    { q: 'الموجات فوق الصوتية هي موجات:', options: ['ترددها أكبر من 20000 هرتز', 'ترددها أقل من 20 هرتز', 'مرئية', 'لا تنتقل في الأوساط'], correct: 0, explanation: 'الموجات فوق الصوتية ترددها أعلى من 20 كيلوهرتز (خارج نطاق السمع البشري)' },
+                    { q: 'شدة الصوت تقاس بوحدة:', options: ['الديسيبل', 'الهرتز', 'المتر', 'الثانية'], correct: 0, explanation: 'شدة الصوت (مستوى الصوت) تُقاس بوحدة الديسيبل (dB)' },
+                    { q: 'ظاهرة دوبلر تحدث عندما:', options: ['يكون هناك حركة نسبية بين المصدر والمستقبل', 'يكون المصدر ساكناً', 'لا يوجد صوت', 'الموجة تنعكس'], correct: 0, explanation: 'ظاهرة دوبلر: تغير التردد الظاهري للموجة بسبب الحركة النسبية بين المصدر والراصد' },
+                    { q: 'موجة ترددها 500Hz تنتقل في وسط بسرعة 1500m/s. ما طولها الموجي؟', options: ['3m', '1.5m', '6m', '0.75m'], correct: 0, explanation: 'الطول الموجي λ = v/f = 1500/500 = 3 m' },
+                    { q: 'وتر مشدود طوله 2m يهتز في نمطه الأساسي (التوافقية الأولى). ما الطول الموجي؟', options: ['4m', '2m', '1m', '0.5m'], correct: 0, explanation: 'في النمط الأساسي: L = λ/2، إذاً λ = 2L = 2×2 = 4 m' },
+                    { q: 'موجتان متطابقتان ترددهما 100Hz تتداخلان بفرق طور π. ما نوع التداخل؟', options: ['هدام كامل', 'بناء كامل', 'جزئي', 'لا يوجد تداخل'], correct: 0, explanation: 'فرق الطور π (أو 180°) يعني أن الموجتين متعاكستان تماماً، مما ينتج تداخل هدام كامل' },
+                    { q: 'أنبوب مغلق من طرف واحد طوله 0.85m يرن عند تردد 100Hz. ما سرعة الصوت في الأنبوب؟', options: ['340m/s', '170m/s', '85m/s', '680m/s'], correct: 0, explanation: 'في الأنبوب المغلق من طرف: L = λ/4 للنمط الأساسي. إذاً λ = 4L = 3.4m. السرعة v = fλ = 100×3.4 = 340 m/s' },
+                    { q: 'مصدر صوت يتحرك نحوك بسرعة 20m/s ويصدر تردد 1000Hz (سرعة الصوت 340m/s). ما التردد الذي تسمعه تقريباً؟', options: ['1063Hz', '1000Hz', '940Hz', '1100Hz'], correct: 0, explanation: 'ظاهرة دوبلر: f\' = f(v/(v-vₛ)) = 1000×(340/(340-20)) = 1000×(340/320) ≈ 1063 Hz' }
+                ]
+            },
+            {
+                id: 'light-optics',
+                icon: '💡',
+                title: 'الضوء والبصريات',
+                questions: [
+                    { q: 'سرعة الضوء في الفراغ تساوي:', options: ['3×10⁸ م/ث', '3×10⁶ م/ث', '340 م/ث', '3×10¹⁰ م/ث'], correct: 0, explanation: 'سرعة الضوء في الفراغ ثابتة = 3×10⁸ م/ث (300,000 كم/ث تقريباً)' },
+                    { q: 'عند انتقال الضوء من وسط أقل كثافة إلى وسط أكثر كثافة فإنه:', options: ['ينكسر مقترباً من العمود', 'ينكسر مبتعداً عن العمود', 'لا ينكسر', 'ينعكس تماماً'], correct: 0, explanation: 'عند انتقال الضوء من وسط أقل كثافة (مثل الهواء) إلى أكثر كثافة (مثل الماء)، ينكسر مقترباً من العمود.' },
+                    { q: 'المرآة المحدبة تكون دائماً صورة:', options: ['وهمية مصغرة', 'حقيقية مكبرة', 'حقيقية مصغرة', 'وهمية مكبرة'], correct: 0, explanation: 'المرآة المحدبة (المفرقة) تكون دائماً صورة وهمية مصغرة معتدلة خلف المرآة.' },
+                    { q: 'قانون الانعكاس ينص على أن:', options: ['زاوية السقوط تساوي زاوية الانعكاس', 'زاوية السقوط ضعف زاوية الانعكاس', 'زاوية السقوط نصف زاوية الانعكاس', 'لا علاقة بين الزاويتين'], correct: 0, explanation: 'قانون الانعكاس: زاوية السقوط = زاوية الانعكاس (كلاهما مقاسة من العمود المقام)' },
+                    { q: 'العدسة المحدبة تستخدم في علاج:', options: ['طول النظر', 'قصر النظر', 'الاستجماتيزم', 'عمى الألوان'], correct: 0, explanation: 'العدسة المحدبة (المجمعة) تستخدم لعلاج طول النظر، حيث تجمع الأشعة قبل الوصول للعين' },
+                    { q: 'تحلل الضوء الأبيض بواسطة المنشور ينتج عنه:', options: ['الطيف المرئي', 'ضوء أبيض', 'ضوء أحمر فقط', 'ظلام'], correct: 0, explanation: 'المنشور يحلل الضوء الأبيض إلى ألوان الطيف السبعة (أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي).' },
+                    { q: 'المرآة المقعرة يمكن أن تكون صورة:', options: ['حقيقية أو وهمية حسب موضع الجسم', 'وهمية دائماً', 'حقيقية دائماً', 'لا تكون صورة'], correct: 0, explanation: 'المرآة المقعرة تكون صورة حقيقية إذا كان الجسم بعد البؤرة، ووهمية إذا كان قبل البؤرة' },
+                    { q: 'العدسة المقعرة تستخدم في علاج:', options: ['قصر النظر', 'طول النظر', 'عمى الألوان', 'الحول'], correct: 0, explanation: 'العدسة المقعرة (المفرقة) تستخدم لعلاج قصر النظر، حيث تفرق الأشعة قبل دخولها العين' },
+                    { q: 'معامل الانكسار للماء تقريباً:', options: ['1.33', '1.00', '2.00', '0.75'], correct: 0, explanation: 'معامل الانكسار للماء = 1.33 تقريباً (يعني الضوء ينتقل في الماء بسرعة أقل من الهواء)' },
+                    { q: 'معامل الانكسار للهواء تقريباً:', options: ['1.00', '1.33', '1.50', '2.00'], correct: 0, explanation: 'معامل الانكسار للهواء = 1.00 تقريباً (قريب جداً من معامل انكسار الفراغ)' },
+                    { q: 'الانعكاس الكلي الداخلي يحدث عندما:', options: ['ينتقل الضوء من وسط كثيف إلى أقل كثافة بزاوية أكبر من الحرجة', 'ينتقل الضوء من وسط أقل كثافة إلى أكثر كثافة', 'تكون زاوية السقوط صفر', 'لا يوجد انكسار'], correct: 0, explanation: 'الانعكاس الكلي الداخلي يحدث عند انتقال الضوء من وسط كثيف إلى أقل كثافة بزاوية سقوط أكبر من الزاوية الحرجة' },
+                    { q: 'الألياف البصرية تعمل على مبدأ:', options: ['الانعكاس الكلي الداخلي', 'الانكسار فقط', 'الحيود', 'التداخل'], correct: 0, explanation: 'الألياف البصرية تنقل الضوء عبر مسافات طويلة باستخدام الانعكاس الكلي الداخلي المتكرر' },
+                    { q: 'البؤرة الرئيسية للعدسة المحدبة:', options: ['حقيقية', 'وهمية', 'لا توجد', 'متغيرة'], correct: 0, explanation: 'العدسة المحدبة لها بؤرة حقيقية (تتجمع فيها الأشعة المتوازية فعلياً بعد المرور بالعدسة)' },
+                    { q: 'البؤرة الرئيسية للعدسة المقعرة:', options: ['وهمية', 'حقيقية', 'لا توجد', 'متغيرة'], correct: 0, explanation: 'العدسة المقعرة لها بؤرة وهمية (امتداد الأشعة المتوازية يتقاطع في نقطة وهمية)' },
+                    { q: 'الضوء موجة:', options: ['كهرومغناطيسية مستعرضة', 'ميكانيكية طولية', 'ميكانيكية مستعرضة', 'كهرومغناطيسية طولية'], correct: 0, explanation: 'الضوء موجة كهرومغناطيسية مستعرضة، لا تحتاج وسط مادي للانتقال' },
+                    { q: 'اللون الأحمر له طول موجي:', options: ['أطول من الأزرق', 'أقصر من الأزرق', 'مساوي للأزرق', 'صفر'], correct: 0, explanation: 'الأحمر له أطول موجة (≈700 نانومتر) والبنفسجي أقصر (≈400 نانومتر) في الطيف المرئي' },
+                    { q: 'قوس قزح ينتج عن:', options: ['انكسار وانعكاس الضوء في قطرات الماء', 'انعكاس الضوء فقط', 'امتصاص الضوء', 'حيود الضوء'], correct: 0, explanation: 'قوس قزح ينتج عن انكسار وانعكاس وتحلل الضوء الأبيض داخل قطرات الماء في الجو' },
+                    { q: 'المجهر المركب يستخدم:', options: ['عدستين محدبتين', 'عدستين مقعرتين', 'عدسة محدبة ومقعرة', 'مرآة واحدة'], correct: 0, explanation: 'المجهر المركب يستخدم عدستين محدبتين (عينية وشيئية) لتكبير الأجسام الصغيرة' },
+                    { q: 'شعاع ضوء ينتقل من الهواء (n=1) إلى الزجاج (n=1.5) بزاوية سقوط 60°. ما زاوية الانكسار تقريباً؟', options: ['35°', '45°', '60°', '30°'], correct: 0, explanation: 'قانون سنل: n₁sinθ₁ = n₂sinθ₂. إذاً: 1×sin60° = 1.5×sinθ₂، sinθ₂ = 0.866/1.5 = 0.577، θ₂ ≈ 35°' },
+                    { q: 'عدسة محدبة بعدها البؤري 20cm. جسم يوضع على بعد 30cm منها. أين تتكون الصورة؟', options: ['60cm من العدسة', '40cm من العدسة', '15cm من العدسة', '12cm من العدسة'], correct: 0, explanation: '1/f = 1/u + 1/v. إذاً: 1/20 = 1/30 + 1/v، 1/v = 1/20 - 1/30 = 1/60، v = 60 cm' },
+                    { q: 'الزاوية الحرجة بين الماء (n=1.33) والهواء (n=1) تساوي تقريباً:', options: ['49°', '42°', '60°', '30°'], correct: 0, explanation: 'الزاوية الحرجة: sinθc = n₂/n₁ = 1/1.33 = 0.752، θc ≈ 49°' },
+                    { q: 'مرآة مقعرة نصف قطر تكورها 40cm. ما بعدها البؤري؟', options: ['20cm', '40cm', '10cm', '80cm'], correct: 0, explanation: 'البعد البؤري للمرآة المقعرة f = R/2 = 40/2 = 20 cm' },
+                    { q: 'ضوء طوله الموجي 600nm ينتقل من الهواء إلى الماء (n=1.33). ما طوله الموجي في الماء تقريباً؟', options: ['450nm', '600nm', '800nm', '300nm'], correct: 0, explanation: 'الطول الموجي في الوسط: λ_وسط = λ_هواء/n = 600/1.33 ≈ 450 nm. التردد يبقى ثابتاً، لكن السرعة والطول الموجي يتغيران' }
+                ]
+            },
+            {
+                id: 'heat',
+                icon: '🌡️',
+                title: 'الحرارة والديناميكا الحرارية',
+                questions: [
+                    { q: 'الصفر المطلق على مقياس كلفن يساوي:', options: ['-273°س', '0°س', '100°س', '-100°س'], correct: 0, explanation: 'الصفر المطلق = -273.15°س = 0 كلفن. هي أقل درجة حرارة ممكنة نظرياً حيث تتوقف حركة الجزيئات.' },
+                    { q: 'الحرارة النوعية هي كمية الحرارة اللازمة لرفع درجة حرارة:', options: ['1 كجم من المادة درجة واحدة', '1 جرام من المادة 100 درجة', 'المادة إلى درجة الغليان', 'المادة إلى الصفر المطلق'], correct: 0, explanation: 'الحرارة النوعية: كمية الحرارة اللازمة لرفع درجة حرارة 1 كجم من المادة درجة سلزيوس واحدة.' },
+                    { q: 'التوصيل الحراري ينتقل فيه الحرارة عن طريق:', options: ['التصادم المباشر بين الجزيئات', 'حركة الموائع', 'الإشعاع', 'الفراغ'], correct: 0, explanation: 'التوصيل: انتقال الحرارة بالتصادم المباشر بين الجزيئات في المادة (يحدث في الصلبة بشكل أساسي).' },
+                    { q: 'المعادن تعتبر:', options: ['موصلات جيدة للحرارة', 'عوازل للحرارة', 'موصلات متوسطة للحرارة', 'لا تتأثر بالحرارة'], correct: 0, explanation: 'المعادن موصلات ممتازة للحرارة بسبب وجود الإلكترونات الحرة التي تنقل الطاقة الحرارية بسرعة.' },
+                    { q: 'عند تسخين الغاز في وعاء مغلق، فإن:', options: ['الضغط يزداد', 'الضغط يقل', 'الضغط يبقى ثابتاً', 'الحجم يزداد'], correct: 0, explanation: 'في وعاء مغلق (حجم ثابت)، عند زيادة درجة الحرارة، تزداد حركة الجزيئات فيزداد الضغط (قانون جاي-لوساك).' },
+                    { q: 'الحمل الحراري يحدث في:', options: ['السوائل والغازات', 'الصلبة فقط', 'الفراغ', 'المعادن فقط'], correct: 0, explanation: 'الحمل الحراري هو انتقال الحرارة بحركة الموائع (السوائل والغازات) نفسها' },
+                    { q: 'الإشعاع الحراري:', options: ['ينتقل في الفراغ', 'يحتاج إلى وسط مادي', 'لا ينتقل أبداً', 'ينتقل في المعادن فقط'], correct: 0, explanation: 'الإشعاع الحراري ينتقل على شكل موجات كهرومغناطيسية ولا يحتاج وسط مادي (مثل حرارة الشمس)' },
+                    { q: 'التمدد الحراري يحدث عندما:', options: ['ترتفع درجة حرارة المادة', 'تنخفض درجة حرارة المادة', 'تبقى درجة الحرارة ثابتة', 'تنصهر المادة'], correct: 0, explanation: 'عند ارتفاع درجة الحرارة، تزداد المسافات بين الجزيئات فتتمدد المادة' },
+                    { q: 'حرارة الانصهار هي الحرارة اللازمة لـ:', options: ['تحويل المادة من صلبة إلى سائلة', 'تحويل المادة من سائلة إلى غازية', 'رفع درجة حرارة المادة', 'تبريد المادة'], correct: 0, explanation: 'حرارة الانصهار: الطاقة اللازمة لتحويل 1 كجم من المادة الصلبة إلى سائلة عند نقطة الانصهار' },
+                    { q: 'حرارة التبخر هي الحرارة اللازمة لـ:', options: ['تحويل المادة من سائلة إلى غازية', 'تحويل المادة من صلبة إلى سائلة', 'رفع درجة حرارة المادة', 'تجميد المادة'], correct: 0, explanation: 'حرارة التبخر: الطاقة اللازمة لتحويل 1 كجم من السائل إلى بخار عند نقطة الغليان' },
+                    { q: 'القانون الأول للديناميكا الحرارية يتعلق بـ:', options: ['حفظ الطاقة', 'الإنتروبي', 'الضغط', 'الحجم'], correct: 0, explanation: 'القانون الأول للديناميكا الحرارية: الطاقة لا تفنى ولا تُستحدث (قانون حفظ الطاقة)' },
+                    { q: 'درجة حرارة 100°س تساوي على مقياس كلفن:', options: ['373 كلفن', '100 كلفن', '273 كلفن', '200 كلفن'], correct: 0, explanation: 'كلفن = سلزيوس + 273. إذاً: 100 + 273 = 373 كلفن' },
+                    { q: 'عند ثبوت الحجم وزيادة درجة الحرارة للغاز المحصور:', options: ['يزداد الضغط', 'يقل الضغط', 'يبقى الضغط ثابتاً', 'يتحول إلى سائل'], correct: 0, explanation: 'قانون جاي-لوساك: عند ثبوت الحجم، الضغط يتناسب طردياً مع درجة الحرارة المطلقة' },
+                    { q: 'قانون بويل ينص على أن (عند ثبوت درجة الحرارة):', options: ['الضغط يتناسب عكسياً مع الحجم', 'الضغط يتناسب طردياً مع الحجم', 'الضغط يساوي الحجم', 'الضغط لا يتغير'], correct: 0, explanation: 'قانون بويل: عند ثبوت درجة الحرارة، ض1×ح1 = ض2×ح2 (الضغط عكسياً مع الحجم)' },
+                    { q: 'المحرك الحراري يحول:', options: ['الطاقة الحرارية إلى ميكانيكية', 'الطاقة الميكانيكية إلى حرارية', 'الطاقة الكهربائية إلى حرارية', 'الطاقة الكيميائية إلى كهربائية'], correct: 0, explanation: 'المحرك الحراري (مثل محرك السيارة) يحول الطاقة الحرارية من الوقود إلى طاقة حركية' },
+                    { q: 'غاز محصور في أسطوانة حجمه 2L عند ضغط 3atm ودرجة حرارة 300K. إذا ارتفعت الحرارة إلى 600K مع ثبات الحجم، ما الضغط الجديد؟', options: ['6atm', '3atm', '9atm', '1.5atm'], correct: 0, explanation: 'قانون جاي-لوساك: P₁/T₁ = P₂/T₂. إذاً: 3/300 = P₂/600، P₂ = 3×600/300 = 6atm' },
+                    { q: 'كتلة من الألمنيوم 0.5kg حرارتها النوعية 900 J/(kg·°C) ترتفع درجة حرارتها من 20°C إلى 80°C. ما الحرارة الممتصة؟', options: ['27000J', '54000J', '13500J', '45000J'], correct: 0, explanation: 'Q = mcΔT = 0.5 × 900 × (80-20) = 0.5 × 900 × 60 = 27000 J' },
+                    { q: 'غاز مثالي حجمه 4L عند ضغط 2atm. إذا تمدد إلى 8L عند نفس درجة الحرارة، ما الضغط الجديد؟', options: ['1atm', '2atm', '0.5atm', '4atm'], correct: 0, explanation: 'قانون بويل: P₁V₁ = P₂V₂. إذاً: 2×4 = P₂×8، P₂ = 8/8 = 1atm' },
+                    { q: 'محرك حراري كفاءته 40% يمتص 1000J من الحرارة. ما الشغل الناتج؟', options: ['400J', '600J', '1000J', '250J'], correct: 0, explanation: 'الكفاءة = الشغل الناتج / الحرارة الممتصة. إذاً: الشغل = 0.40 × 1000 = 400 J' },
+                    { q: 'قضيب معدني طوله 2m ومعامل تمدده الطولي 12×10⁻⁶/°C. إذا ارتفعت حرارته 50°C، ما الزيادة في طوله؟', options: ['1.2mm', '0.6mm', '2.4mm', '0.12mm'], correct: 0, explanation: 'ΔL = αL₀ΔT = 12×10⁻⁶ × 2 × 50 = 1200×10⁻⁶ m = 1.2×10⁻³ m = 1.2 mm' }
+                ]
+            },
+            {
+                id: 'modern-physics',
+                icon: '⚛️',
+                title: 'الفيزياء الحديثة والنووية',
+                questions: [
+                    { q: 'الإلكترون يحمل شحنة:', options: ['سالبة', 'موجبة', 'متعادلة', 'متغيرة'], correct: 0, explanation: 'الإلكترون جسيم سالب الشحنة، شحنته = -1.6×10⁻¹⁹ كولوم' },
+                    { q: 'النواة الذرية تحتوي على:', options: ['بروتونات ونيوترونات', 'إلكترونات فقط', 'بروتونات فقط', 'نيوترونات فقط'], correct: 0, explanation: 'نواة الذرة تتكون من بروتونات موجبة الشحنة ونيوترونات متعادلة. الإلكترونات تدور حول النواة.' },
+                    { q: 'العدد الذري للعنصر يمثل عدد:', options: ['البروتونات', 'النيوترونات', 'الإلكترونات في المدار الأخير', 'النيوكليونات'], correct: 0, explanation: 'العدد الذري (Z) = عدد البروتونات في النواة، وهو ما يحدد نوع العنصر الكيميائي.' },
+                    { q: 'أشعة جاما هي:', options: ['موجات كهرومغناطيسية', 'جسيمات مادية', 'نوى الهيليوم', 'إلكترونات'], correct: 0, explanation: 'أشعة جاما (γ) موجات كهرومغناطيسية عالية الطاقة، ليست جسيمات مادية مثل ألفا وبيتا.' },
+                    { q: 'الكتلة الذرية تساوي تقريباً:', options: ['مجموع البروتونات والنيوترونات', 'عدد البروتونات فقط', 'عدد الإلكترونات فقط', 'الفرق بين البروتونات والنيوترونات'], correct: 0, explanation: 'العدد الكتلي (A) = عدد البروتونات + عدد النيوترونات (النيوكليونات)' },
+                    { q: 'جسيمات ألفا عبارة عن:', options: ['نوى الهيليوم', 'إلكترونات', 'فوتونات', 'نيوترونات'], correct: 0, explanation: 'جسيمات ألفا (α) هي نوى ذرات الهيليوم (2 بروتون + 2 نيوترون)' },
+                    { q: 'جسيمات بيتا عبارة عن:', options: ['إلكترونات أو بوزيترونات', 'بروتونات', 'نيوترونات', 'أشعة كهرومغناطيسية'], correct: 0, explanation: 'جسيمات بيتا (β) إما إلكترونات (β⁻) أو بوزيترونات (β⁺)' },
+                    { q: 'النظائر هي ذرات لنفس العنصر تختلف في:', options: ['عدد النيوترونات', 'عدد البروتونات', 'عدد الإلكترونات', 'الشحنة'], correct: 0, explanation: 'النظائر لها نفس العدد الذري (بروتونات) لكن تختلف في عدد النيوترونات، مثل كربون-12 وكربون-14.' },
+                    { q: 'نصف العمر للعنصر المشع هو الزمن اللازم لـ:', options: ['تحلل نصف كمية العنصر', 'تحلل كل العنصر', 'مضاعفة كمية العنصر', 'تحلل ربع كمية العنصر'], correct: 0, explanation: 'نصف العمر: الزمن الذي يستغرقه نصف كمية العنصر المشع للتحلل' },
+                    { q: 'الانشطار النووي هو:', options: ['انقسام نواة ثقيلة إلى نوى أخف', 'اندماج نوى خفيفة', 'تحلل النواة إلكترونياً', 'تحول العنصر إلى غاز'], correct: 0, explanation: 'الانشطار النووي: انقسام نواة ثقيلة (مثل اليورانيوم) إلى نواتين أخف مع انطلاق طاقة هائلة' },
+                    { q: 'الاندماج النووي هو:', options: ['اتحاد نوى خفيفة لتكوين نواة أثقل', 'انقسام نواة ثقيلة', 'تحلل النواة', 'امتصاص النيوترونات'], correct: 0, explanation: 'الاندماج النووي: اتحاد نوى خفيفة (مثل الهيدروجين) لتكوين نواة أثقل مع انطلاق طاقة (كما في الشمس)' },
+                    { q: 'الفوتون هو:', options: ['كم من الطاقة الكهرومغناطيسية', 'جسيم مشحون', 'نواة الذرة', 'إلكترون سريع'], correct: 0, explanation: 'الفوتون هو جسيم أو كم من الطاقة الكهرومغناطيسية (الضوء)، ليس له كتلة سكون' },
+                    { q: 'معادلة آينشتاين E = mc² تربط بين:', options: ['الطاقة والكتلة', 'القوة والتسارع', 'الشغل والقدرة', 'السرعة والزمن'], correct: 0, explanation: 'معادلة آينشتاين الشهيرة تبين التكافؤ بين الطاقة والكتلة (c سرعة الضوء)' },
+                    { q: 'التأثير الكهروضوئي يحدث عندما:', options: ['يسقط ضوء على سطح معدني فينبعث إلكترونات', 'يمر تيار في موصل', 'تسخن المادة', 'تنصهر المادة'], correct: 0, explanation: 'التأثير الكهروضوئي: انبعاث إلكترونات من سطح معدن عند سقوط ضوء ذي تردد كافٍ عليه' },
+                    { q: 'أشعة X هي:', options: ['موجات كهرومغناطيسية عالية الطاقة', 'جسيمات مشحونة', 'موجات صوتية', 'إلكترونات'], correct: 0, explanation: 'أشعة X موجات كهرومغناطيسية ذات طاقة عالية (أقصر من الضوء المرئي)، تُستخدم في التصوير الطبي' },
+                    { q: 'فوتون طاقته 3eV (h=6.63×10⁻³⁴ J·s، 1eV=1.6×10⁻¹⁹ J). ما تردد هذا الفوتون تقريباً؟', options: ['7.2×10¹⁴ Hz', '3.6×10¹⁴ Hz', '1.4×10¹⁵ Hz', '5×10¹⁴ Hz'], correct: 0, explanation: 'E = hf. الطاقة = 3×1.6×10⁻¹⁹ = 4.8×10⁻¹⁹ J. التردد f = E/h = 4.8×10⁻¹⁹/6.63×10⁻³⁴ ≈ 7.2×10¹⁴ Hz' },
+                    { q: 'عنصر مشع نصف عمره 10 أيام. بعد 30 يوماً، كم يتبقى من عينة كتلتها الأصلية 80g؟', options: ['10g', '20g', '5g', '40g'], correct: 0, explanation: 'عدد أنصاف الأعمار = 30/10 = 3. الكتلة المتبقية = 80×(½)³ = 80×⅛ = 10 g' },
+                    { q: 'ذرة كتلتها الذرية 235 وعددها الذري 92. كم عدد النيوترونات في نواتها؟', options: ['143', '92', '235', '327'], correct: 0, explanation: 'عدد النيوترونات = الكتلة الذرية - العدد الذري = 235 - 92 = 143' },
+                    { q: 'في تفاعل نووي، تحول 0.1kg من المادة إلى طاقة (c=3×10⁸ m/s). ما الطاقة الناتجة؟', options: ['9×10¹⁵ J', '3×10⁷ J', '9×10⁷ J', '3×10¹⁵ J'], correct: 0, explanation: 'معادلة آينشتاين: E = mc² = 0.1×(3×10⁸)² = 0.1×9×10¹⁶ = 9×10¹⁵ J' },
+                    { q: 'طاقة ربط النواة تعبر عن:', options: ['الطاقة اللازمة لتفكيك النواة', 'الطاقة الناتجة من الانشطار', 'طاقة حركة النيوكليونات', 'الطاقة الحركية للإلكترونات'], correct: 0, explanation: 'طاقة الربط النووي هي الطاقة اللازمة لتفكيك النواة إلى بروتونات ونيوترونات منفصلة' }
+                ]
+            },
+            {
+                id: 'circular-motion',
+                icon: '🔄',
+                title: 'الحركة الدائرية والجاذبية',
+                questions: [
+                    { q: 'التسارع المركزي في الحركة الدائرية المنتظمة:', options: ['يتجه نحو مركز الدائرة', 'يتجه بعيداً عن المركز', 'يساوي صفر', 'يتجه عمودياً على المستوى'], correct: 0, explanation: 'التسارع المركزي دائماً يتجه نحو مركز الدائرة، وهو ما يجعل الجسم يتحرك في مسار دائري.' },
+                    { q: 'القوة المركزية في الحركة الدائرية:', options: ['تبقي الجسم في مساره الدائري', 'تبطئ حركة الجسم', 'تسرع حركة الجسم', 'لا تؤثر على الحركة'], correct: 0, explanation: 'القوة المركزية هي القوة المحصلة المتجهة نحو المركز والتي تحافظ على الحركة الدائرية' },
+                    { q: 'قانون الجذب العام لنيوتن ينص على أن قوة الجاذبية:', options: ['تتناسب طردياً مع حاصل ضرب الكتلتين وعكسياً مع مربع المسافة', 'تتناسب عكسياً مع الكتلتين', 'تتناسب طردياً مع المسافة', 'ثابتة دائماً'], correct: 0, explanation: 'قانون الجذب العام: F = G(m1×m2)/r². القوة تتناسب طردياً مع الكتل وعكسياً مع مربع المسافة.' },
+                    { q: 'السرعة المدارية للقمر الصناعي تعتمد على:', options: ['ارتفاعه عن سطح الأرض', 'كتلته', 'شكله', 'لونه'], correct: 0, explanation: 'السرعة المدارية تعتمد على ارتفاع القمر عن سطح الأرض، كلما زاد الارتفاع قلت السرعة المطلوبة' },
+                    { q: 'الوزن الظاهري للجسم في المصعد الصاعد بتسارع:', options: ['أكبر من وزنه الحقيقي', 'أقل من وزنه الحقيقي', 'مساوي لوزنه الحقيقي', 'صفر'], correct: 0, explanation: 'في المصعد الصاعد بتسارع: الوزن الظاهري = الوزن الحقيقي + (الكتلة × التسارع)، أي أكبر من الوزن الحقيقي.' },
+                    { q: 'عجلة الجاذبية على سطح القمر:', options: ['أقل منها على الأرض', 'أكبر منها على الأرض', 'مساوية لها على الأرض', 'صفر'], correct: 0, explanation: 'عجلة الجاذبية على القمر ≈ 1.6 م/ث²، أي حوالي ⅙ عجلة الجاذبية على الأرض (10 م/ث²).' },
+                    { q: 'السرعة الخطية في الحركة الدائرية:', options: ['ثابتة المقدار متغيرة الاتجاه', 'ثابتة المقدار والاتجاه', 'متغيرة المقدار ثابتة الاتجاه', 'صفر'], correct: 0, explanation: 'في الحركة الدائرية المنتظمة: السرعة ثابتة المقدار لكنها متغيرة الاتجاه (مماسية للمسار دائماً).' },
+                    { q: 'الزمن الدوري في الحركة الدائرية هو:', options: ['الزمن اللازم لإتمام دورة كاملة', 'نصف الزمن اللازم للدورة', 'ضعف الزمن اللازم للدورة', 'سرعة الدوران'], correct: 0, explanation: 'الزمن الدوري (T) هو الوقت اللازم لإكمال دورة كاملة واحدة حول المسار الدائري' },
+                    { q: 'التردد في الحركة الدائرية يساوي:', options: ['عدد الدورات في الثانية', 'الزمن الدوري', 'السرعة الزاوية', 'نصف القطر'], correct: 0, explanation: 'التردد (f) = عدد الدورات في الثانية الواحدة، ويُقاس بالهرتز' },
+                    { q: 'العلاقة بين التردد والزمن الدوري في الحركة الدائرية:', options: ['f = 1/T', 'f = T', 'f = 2T', 'f = T²'], correct: 0, explanation: 'التردد = مقلوب الزمن الدوري (f = 1/T)' },
+                    { q: 'القوة الطاردة المركزية هي:', options: ['قوة وهمية تظهر في الأنظمة الدوارة', 'قوة حقيقية', 'قوة الجاذبية', 'قوة الاحتكاك'], correct: 0, explanation: 'القوة الطاردة المركزية ليست قوة حقيقية، بل هي تأثير القصور الذاتي في الأنظمة الدوارة' },
+                    { q: 'إذا تضاعف نصف قطر المدار الدائري مع ثبات السرعة، فإن التسارع المركزي:', options: ['ينخفض للنصف', 'يتضاعف', 'يبقى ثابتاً', 'يصبح صفراً'], correct: 0, explanation: 'التسارع المركزي = ع²/نق. إذا تضاعف نق (×2) وع ثابتة، التسارع = ع²/(2نق) = ½ التسارع الأصلي' },
+                    { q: 'قوة الجاذبية بين جسمين تصبح ربع ما كانت عليه إذا:', options: ['تضاعفت المسافة بينهما', 'انخفضت المسافة للنصف', 'تضاعفت كتلة أحدهما', 'انخفضت كتلة أحدهما للنصف'], correct: 0, explanation: 'القوة تتناسب عكسياً مع مربع المسافة. إذا تضاعفت المسافة (×2)، القوة = 1/(2²) = ¼' },
+                    { q: 'السرعة الزاوية تقاس بوحدة:', options: ['راديان/ثانية', 'متر/ثانية', 'متر', 'ثانية'], correct: 0, explanation: 'السرعة الزاوية (ω) تُقاس بالراديان/ثانية (rad/s)' },
+                    { q: 'الأقمار الصناعية الثابتة بالنسبة للأرض:', options: ['تدور بنفس سرعة دوران الأرض', 'ثابتة في الفضاء', 'تدور أسرع من الأرض', 'لا تدور'], correct: 0, explanation: 'الأقمار الصناعية الثابتة تدور بنفس سرعة دوران الأرض (24 ساعة) فتبدو ثابتة فوق نقطة معينة' },
+                    { q: 'قمر صناعي كتلته 500 kg يدور حول الأرض بسرعة 7.5 km/s في مدار دائري نصف قطره 7000 km. ما القوة المركزية المؤثرة عليه تقريباً؟', options: ['4000 N', '3750 N', '5000 N', '2500 N'], correct: 0, explanation: 'القوة المركزية F = mv²/r = 500×(7500)²/7000000 = 500×56250000/7000000 ≈ 4018 N ≈ 4000 N' },
+                    { q: 'سيارة كتلتها 1000 kg تسير بسرعة 20 m/s في منعطف دائري نصف قطره 50 m. ما أقل معامل احتكاك لمنع الانزلاق (g=10 m/s²)؟', options: ['0.8', '0.4', '0.6', '1.0'], correct: 0, explanation: 'القوة المركزية = قوة الاحتكاك: mv²/r = μmg. إذاً: μ = v²/(rg) = 400/(50×10) = 400/500 = 0.8' },
+                    { q: 'كوكب كتلته ضعف كتلة الأرض ونصف قطره ضعف نصف قطر الأرض. عجلة الجاذبية على سطحه مقارنة بالأرض:', options: ['نصف g الأرض', 'ضعف g الأرض', 'ربع g الأرض', 'مساوية لـ g الأرض'], correct: 0, explanation: 'g = GM/R². إذا M جديدة = 2M و R جديد = 2R، فإن g جديدة = G(2M)/(2R)² = 2GM/4R² = ½(GM/R²) = ½g' },
+                    { q: 'جسم يتحرك في مسار دائري نصف قطره 2 m بسرعة زاوية 5 rad/s. ما تسارعه المركزي؟', options: ['50 m/s²', '25 m/s²', '10 m/s²', '100 m/s²'], correct: 0, explanation: 'التسارع المركزي a = ω²r = (5)² × 2 = 25 × 2 = 50 m/s²' },
+                    { q: 'إذا زادت سرعة جسم في حركة دائرية إلى الضعف مع ثبات نصف القطر، فإن القوة المركزية:', options: ['تصبح 4 أمثال', 'تتضاعف', 'تصبح 8 أمثال', 'تبقى ثابتة'], correct: 0, explanation: 'F = mv²/r. إذا تضاعفت السرعة (v جديدة = 2v)، فإن F جديدة = m(2v)²/r = 4mv²/r = 4F' }
+                ]
+            }
+        ];
+
+        let currentCategory = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredQuestions = 0;
+        let userAnswers = [];
+        let shuffledQuestions = [];
+
+        function init() {
+            displayCategories();
+            document.getElementById('backBtn').addEventListener('click', backToCategories);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        }
+
+        function displayCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map((cat, index) => `
+                <div class="category-card" onclick="selectCategory(${index})">
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-title">${cat.title}</div>
+                    <div class="category-count">${cat.questions.length} أسئلة</div>
+                </div>
+            `).join('');
+        }
+
+        function selectCategory(index) {
+            currentCategory = categories[index];
+            // خلط الأسئلة عند اختيار القسم
+            shuffledQuestions = shuffleArray(currentCategory.questions);
+            currentQuestionIndex = 0;
+            score = 0;
+            answeredQuestions = 0;
+            userAnswers = [];
+            
+            document.getElementById('categorySelection').style.display = 'none';
+            document.getElementById('quizSection').classList.add('active');
+            
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= shuffledQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = shuffledQuestions[currentQuestionIndex];
+            const questionCard = document.getElementById('questionCard');
+            
+            // خلط الخيارات لكل سؤال
+            const optionsWithCorrect = question.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: idx === question.correct
+            }));
+            const shuffledOptions = shuffleArray(optionsWithCorrect);
+            
+            questionCard.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">السؤال ${currentQuestionIndex + 1}</div>
+                    <div class="question-category">${currentCategory.title}</div>
+                </div>
+                <div class="question-text">${question.q}</div>
+                <div class="options">
+                    ${shuffledOptions.map((opt, i) => `
+                        <div class="option" onclick="selectOption(${i}, ${opt.isCorrect})" data-index="${i}">
+                            <span class="option-label">${['أ', 'ب', 'ج', 'د'][i]}</span>
+                            ${opt.text}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="explanation"></div>
+            `;
+
+            updateProgress();
+        }
+
+        function selectOption(index, isCorrect) {
+            if (userAnswers[currentQuestionIndex] !== undefined) return;
+
+            const question = shuffledQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            options[index].classList.add('selected');
+            
+            if (isCorrect) {
+                options[index].classList.add('correct');
+                score++;
+            } else {
+                options[index].classList.add('wrong');
+                // إظهار الإجابة الصحيحة
+                const correctAnswer = question.options[question.correct];
+                options.forEach(opt => {
+                    if (opt.textContent.includes(correctAnswer)) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            const explanationDiv = document.getElementById('explanation');
+            explanationDiv.innerHTML = `
+                <div class="explanation-title">
+                    ${isCorrect ? '✅' : '❌'}
+                    ${isCorrect ? 'إجابة صحيحة!' : 'الإجابة الصحيحة: ' + question.options[question.correct]}
+                </div>
+                <div class="explanation-text">${question.explanation}</div>
+            `;
+            explanationDiv.classList.add('show');
+
+            userAnswers[currentQuestionIndex] = index;
+            answeredQuestions++;
+            updateProgress();
+
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                alert('الرجاء اختيار إجابة قبل الانتقال للسؤال التالي');
+                return;
+            }
+
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        function updateProgress() {
+            const total = shuffledQuestions.length;
+            const progress = ((currentQuestionIndex + 1) / total) * 100;
+            
+            document.getElementById('progressText').textContent = `السؤال ${currentQuestionIndex + 1} من ${total}`;
+            document.getElementById('scoreText').textContent = `النقاط: ${score}`;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function backToCategories() {
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('categorySelection').style.display = 'block';
+            document.getElementById('resultsSection').classList.remove('show');
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / shuffledQuestions.length) * 100);
+            
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('finalScore').textContent = percentage + '%';
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '🌟 ممتاز جداً! أداء رائع!';
+            } else if (percentage >= 70) {
+                message = '👍 جيد جداً! استمر في التحسين';
+            } else if (percentage >= 50) {
+                message = '📚 جيد! ينصح بمزيد من المراجعة';
+            } else {
+                message = '💪 يحتاج إلى مزيد من الدراسة والتدريب';
+            }
+            
+            document.getElementById('resultsMessage').innerHTML = `
+                ${message}<br>
+                <span style="font-size: 0.8em; color: var(--text-gray);">
+                    الإجابات الصحيحة: ${score} من ${shuffledQuestions.length}
+                </span>
+            `;
+        }
+
+        init();
+    </script>
+</body>
+</html>
